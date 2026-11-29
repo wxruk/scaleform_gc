@@ -1,4 +1,4 @@
-# csgo_gc
+# scaleform_gc
 
 > [!CAUTION]
 > This project is incomplete and not ready for general use.
@@ -19,13 +19,24 @@ Missing inventory features (trade ups, souvenirs, StatTrak swaps, etc.) are plan
 
 ## Installation
 
-- Download [CS:GO from Steam](steam://install/4465480)
-- Download the latest release for your platform from the [releases page](https://github.com/mikkokko/csgo_gc/releases/latest)
-- Navigate to the game's installation directory
-- Back up your existing launcher executables as they'll be overwritten (i.e. csgo.exe, srcds.exe, csgo_linux64, etc.)
-- Extract the contents of the downloaded archive to your game directory, replace the executables when prompted
-- Launch the game. If you get the annoying VAC message box, launch the game with the -steam argument
-- macOS users: The release binaries are not notarized, so if you're using them, you'll have to deal with that somehow
+1. Get the 1.35.1.6 game files
+
+The current version of CS:GO on Steam is not the build this fork targets, so the old files have to be downloaded from the Steam console. Open it with steam://open/console (or the Steam menu, then Console) and run:
+
+- download_depot 730 731 899345656560393047
+- download_depot 730 732 899345656560393047
+
+<!-- TODO: double check that depot 732 really uses the same manifest id as depot 731 and fix the link above -->
+
+Steam prints the download location when each command finishes. By default the files end up in steamapps/content/app_730/depot_731 and steamapps/content/app_730/depot_732. Copy the contents of both folders into one game directory.
+
+2. Install scaleform_gc
+
+Download the latest release from the releases page, or build it yourself (see Building)
+Navigate to the game directory you assembled in step 1
+Back up your existing launcher executables as they'll be overwritten (i.e. csgo.exe, srcds.exe)
+Extract the contents of the archive to the game directory, replace the executables when prompted
+Launch the game. If you get the annoying VAC message box, launch the game with the -steam argument
 
 ## Inventory editing
 
