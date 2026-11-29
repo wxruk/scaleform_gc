@@ -1,7 +1,7 @@
 // this file sucks, don't scroll down!!! all you need to know is
 // that this is the bridge betweem the game and ClientGC/ServerGC
 //
-// modified for CS:GO 1.35.1.6. changes are marked with [CHANGED]
+// modified for CS:GO 1.35.3.4. changes are marked with [CHANGED]
 #include "stdafx.h"
 #include "steam_hook.h"
 #include "appid.h"
@@ -26,7 +26,7 @@ struct SteamNetworkingIdentity;
 
 // [CHANGED] game version reported to SteamGameServer_Init (was hardcoded "1.38.7.9")
 #ifndef CSGO_GC_SERVER_VERSION
-#define CSGO_GC_SERVER_VERSION "1.35.1.6"
+#define CSGO_GC_SERVER_VERSION "1.35.3.4"
 #endif
 
 // [CHANGED] log every CreateInterface request, useful to find which
