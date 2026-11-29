@@ -1,5 +1,7 @@
 // this file sucks, don't scroll down!!! all you need to know is
 // that this is the bridge betweem the game and ClientGC/ServerGC
+//
+// modified for CS:GO 1.35.1.6. changes are marked with [CHANGED]
 #include "stdafx.h"
 #include "steam_hook.h"
 #include "appid.h"
@@ -21,6 +23,17 @@ struct SteamNetworkingIdentity;
 
 #include <proxy/steamproxy.h>
 #include "steampipecontext.h"
+
+// [CHANGED] game version reported to SteamGameServer_Init (was hardcoded "1.38.7.9")
+#ifndef CSGO_GC_SERVER_VERSION
+#define CSGO_GC_SERVER_VERSION "1.35.1.6"
+#endif
+
+// [CHANGED] log every CreateInterface request, useful to find which
+// SteamClient version the old game build asks for. set to 0 when done
+#ifndef CSGO_GC_LOG_INTERFACES
+#define CSGO_GC_LOG_INTERFACES 1
+#endif
 
 // glue for the old interfaces below...
 class ISteamMasterServerUpdater;
@@ -222,6 +235,20 @@ static void *Hk_CreateInterface(const char *name, int *errorCode)
 {
     void *result = Og_CreateInterface(name, errorCode);
 
+#if CSGO_GC_LOG_INTERFACES
+    // [CHANGED] find out what the old build actually requests
+    if (name)
+    {
+        Platform::Print("CreateInterface: {}\n", name);
+    }
+#endif
+
+    // [CHANGED] nothing to proxy if the original call failed
+    if (!result || !name)
+    {
+        return result;
+    }
+
     if (VersionNameIs(name, "SteamClient"))
     {
         // this assumes the original pointer won't change, which it shouln't
@@ -358,13 +385,16 @@ static bool InitializeSteamAPI(void *steamApi, bool dedicated)
         auto newInit = reinterpret_cast<NewInit_t>(Platform::GetSymbol(steamApi, "SteamInternal_GameServer_Init"));
         if (newInit)
         {
-            return newInit(0, 0, 0, STEAMGAMESERVER_QUERY_PORT_SHARED, eServerModeNoAuthentication, "1.38.7.9");
+            // [CHANGED] version string for 1.35.1.6
+            return newInit(0, 0, 0, STEAMGAMESERVER_QUERY_PORT_SHARED, eServerModeNoAuthentication, CSGO_GC_SERVER_VERSION);
         }
 
+        // 2016 steam_api.dll most likely only has this one
         auto oldInit = reinterpret_cast<OldInit_t>(Platform::GetSymbol(steamApi, "SteamGameServer_Init"));
         if (oldInit)
         {
-            return oldInit(0, 0, 0, STEAMGAMESERVER_QUERY_PORT_SHARED, eServerModeNoAuthentication, "1.38.7.9");
+            // [CHANGED] version string for 1.35.1.6
+            return oldInit(0, 0, 0, STEAMGAMESERVER_QUERY_PORT_SHARED, eServerModeNoAuthentication, CSGO_GC_SERVER_VERSION);
         }
 
         Platform::Error("Could not get SteamGameServer_Init");
@@ -382,6 +412,9 @@ static bool InitializeSteamAPI(void *steamApi, bool dedicated)
 
         Platform::Error("Could not get SteamAPI_Init");
     }
+
+    // [CHANGED] unreachable (Error terminates) but keeps compilers quiet
+    return false;
 }
 
 static void ShutdownSteamAPI(void *steamApi, bool dedicated)
