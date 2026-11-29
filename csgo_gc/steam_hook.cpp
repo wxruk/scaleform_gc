@@ -1,7 +1,7 @@
 // this file sucks, don't scroll down!!! all you need to know is
 // that this is the bridge betweem the game and ClientGC/ServerGC
 //
-// modified for CS:GO 1.35.3.4. changes are marked with [CHANGED]
+// modified for CS:GO 1.35.1.6. changes are marked with [CHANGED]
 #include "stdafx.h"
 #include "steam_hook.h"
 #include "appid.h"
@@ -26,7 +26,7 @@ struct SteamNetworkingIdentity;
 
 // [CHANGED] game version reported to SteamGameServer_Init (was hardcoded "1.38.7.9")
 #ifndef CSGO_GC_SERVER_VERSION
-#define CSGO_GC_SERVER_VERSION "1.35.3.4"
+#define CSGO_GC_SERVER_VERSION "1.35.1.6"
 #endif
 
 // [CHANGED] log every CreateInterface request, useful to find which
@@ -385,7 +385,7 @@ static bool InitializeSteamAPI(void *steamApi, bool dedicated)
         auto newInit = reinterpret_cast<NewInit_t>(Platform::GetSymbol(steamApi, "SteamInternal_GameServer_Init"));
         if (newInit)
         {
-            // [CHANGED] version string for 1.35.1.6
+            // [CHANGED] version string for 1.35.3.104
             return newInit(0, 0, 0, STEAMGAMESERVER_QUERY_PORT_SHARED, eServerModeNoAuthentication, CSGO_GC_SERVER_VERSION);
         }
 
@@ -393,7 +393,7 @@ static bool InitializeSteamAPI(void *steamApi, bool dedicated)
         auto oldInit = reinterpret_cast<OldInit_t>(Platform::GetSymbol(steamApi, "SteamGameServer_Init"));
         if (oldInit)
         {
-            // [CHANGED] version string for 1.35.1.6
+            // [CHANGED] version string for 1.35.3.104
             return oldInit(0, 0, 0, STEAMGAMESERVER_QUERY_PORT_SHARED, eServerModeNoAuthentication, CSGO_GC_SERVER_VERSION);
         }
 
