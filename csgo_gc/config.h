@@ -26,9 +26,11 @@ public:
 
     LogOutput m_logOutput{ LogOutputConsole };
 
-    // actually default to 4465480 instead of 730, people are going to use old configs
-    // and then wonder why the game doesn't work and open an issue on github otherwise
-    uint32_t m_appIdOverride{ 4465480 };
+    // this build is made from the original CS:GO (app 730) depots. using the
+    // standalone app id here makes Steam treat the warmed up game as a different
+    // app, which ends up with "no steam logon" in the client. keep 730 unless
+    // the config explicitly asks for something else.
+    uint32_t m_appIdOverride{ 730 };
     bool m_showCsgoGCServersOnly{ true };
 
     std::string m_itemSchemaPath{ "csgo/scripts/items/items_game.txt" };
