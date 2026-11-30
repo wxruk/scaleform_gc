@@ -37,8 +37,9 @@
 // steam related options
 
 // specifies what app id to use for the game. csgo/steam.inf is automatically modified if necessary, and the SteamAppId
-// environment variable is set. when using csgo_gc, this is the only thing you need to modify to switch app ids
-"appid_override"	"4465480" // new csgo appid
+// environment variable is set. keep this at 730 for the scaleform build (app 730 depots): using the standalone
+// app id here breaks the Steam logon after the game has been launched through Steam
+"appid_override"	"730" // original csgo appid
 
 // only show servers with the "csgo_gc" tag in the server browser
 "show_csgo_gc_servers_only"	"1"
